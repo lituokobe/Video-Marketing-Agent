@@ -1,0 +1,56 @@
+{
+  "platform": "kuaishou",
+  "scope": "platform",
+  "kind": "single",
+  "thresholds": {
+    "target_impressions": 430000,
+    "target_roi": 1.8,
+    "target_cpc": 3.0,
+    "target_ctr": 0.024,
+    "target_cpa": 125,
+    "target_conversion_rate": 0.035,
+    "target_frequency": 3.4,
+    "target_offhour_spend_ratio": 0.18,
+    "target_overlap_rate": 0.2,
+    "target_spend_drop_rate": 0.15
+  },
+  "rules": [
+    {
+      "rule_id": "kuaishou.budget.high_util_first_scale",
+      "dimension": "budget",
+      "priority": 1,
+      "description": "快手预算吃满且转化稳定时先做温和放量",
+      "summary_template": "快手预算利用率高且转化稳定，优先做小步放量测试。",
+      "action": {
+        "action_type": "increase_budget",
+        "title": "快手优质计划小步放量",
+        "payload": {
+          "ratio": 0.08,
+          "reason": "stable_conversion"
+        },
+        "risk": "medium",
+        "why": "快手在稳定转化下适合小步放量验证。"
+      },
+      "matcher": {
+        "all": [
+          {
+            "field": "budget_utilization",
+            "op": "gt",
+            "value": 0.85
+          },
+          {
+            "field": "conversion_rate",
+            "op": "gte",
+            "value_ref": "target_conversion_rate"
+          }
+        ]
+      },
+      "priority_dimensions": [
+        "budget"
+      ],
+      "action_priority_types": [
+        "increase_budget"
+      ]
+    }
+  ]
+}

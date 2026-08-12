@@ -1,0 +1,16 @@
+{
+  "wechat_official": {
+    "enabled": true,
+    "callback_path": "/webhooks/wechat/official",
+    "public_base_url": "http://43.153.174.18",
+    "token": "zhaohe123",
+    "app_id": "wx68c3722b8f3ae79c",
+    "wechat_id": "ymxy105",
+    "original_id": "gh_2e746155cff7",
+    "encoding_aes_key": "UVKhROFZCayLTeA0IoopXYBOOQl0HlSA9560AtN6qz8",
+    "message_mode": "plain",
+    "default_requested_by": "wechat_user",
+    "default_channels": ["douyin"],
+    "require_approval": true
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "platform": "douyin",
+  "scope": "platform",
+  "kind": "cross",
+  "thresholds": {},
+  "rules": [
+    {
+      "rule_id": "douyin.cross.click_low_conversion_low_priority",
+      "priority": 1,
+      "description": "抖音点击便宜但转化差，优先修承接而不是放量",
+      "summary_template": "抖音点击成本不高，但转化率偏低，优先修复承接链路，不要因为 CPC 低就直接放量。",
+      "actions": [
+        {
+          "action_type": "improve_conversion",
+          "title": "先修复抖音转化承接",
+          "payload": {
+            "focus": [
+              "landing_page",
+              "form_path",
+              "lead_path"
+            ]
+          },
+          "risk": "medium",
+          "why": "点击便宜但转化差，先修承接。"
+        },
+        {
+          "action_type": "reduce_budget",
+          "title": "先降低低效计划预算",
+          "payload": {
+            "ratio": 0.1,
+            "reason": "conversion_gap"
+          },
+          "risk": "medium",
+          "why": "避免把便宜点击继续放大成低质转化。"
+        }
+      ],
+      "matcher": {
+        "all": [
+          {
+            "field": "cpc",
+            "op": "lte",
+            "value_ref": "target_cpc"
+          },
+          {
+            "field": "conversion_rate",
+            "op": "lt",
+            "value_ref": "target_conversion_rate"
+          }
+        ]
+      },
+      "priority_dimensions": [
+        "conversion",
+        "budget"
+      ],
+      "action_priority_types": [
+        "improve_conversion",
+        "reduce_budget"
+      ]
+    }
+  ]
+}

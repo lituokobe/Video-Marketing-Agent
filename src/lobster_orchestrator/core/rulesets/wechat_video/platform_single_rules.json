@@ -1,0 +1,51 @@
+{
+  "platform": "wechat_video",
+  "scope": "platform",
+  "kind": "single",
+  "thresholds": {
+    "target_impressions": 300000,
+    "target_roi": 1.6,
+    "target_cpc": 3.5,
+    "target_ctr": 0.022,
+    "target_cpa": 110,
+    "target_conversion_rate": 0.035,
+    "target_frequency": 3.2,
+    "target_offhour_spend_ratio": 0.18,
+    "target_overlap_rate": 0.18,
+    "target_spend_drop_rate": 0.15
+  },
+  "rules": [
+    {
+      "rule_id": "wechat_video.content.low_ctr_private_domain",
+      "dimension": "creative",
+      "priority": 1,
+      "description": "视频号点击低时优先优化内容表达和私域承接",
+      "summary_template": "视频号内容点击偏弱，优先优化内容表达、封面和私域引导。",
+      "action": {
+        "action_type": "refresh_creative",
+        "title": "优化视频号内容表达和私域引导",
+        "payload": {
+          "focus": [
+            "content_expression",
+            "cover",
+            "private_domain"
+          ]
+        },
+        "risk": "low",
+        "why": "视频号内容与私域承接共同决定点击和后续转化。"
+      },
+      "matcher": {
+        "field": "ctr",
+        "op": "lt",
+        "value_ref": "target_ctr"
+      },
+      "priority_dimensions": [
+        "creative",
+        "conversion"
+      ],
+      "action_priority_types": [
+        "refresh_creative"
+      ]
+    }
+  ]
+}

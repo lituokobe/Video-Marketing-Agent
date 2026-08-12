@@ -1,0 +1,244 @@
+{
+  "default_route": {
+    "intent": "analyze_ad",
+    "operation_mode": "analyze",
+    "need_sandbox": true,
+    "need_approval": true,
+    "can_execute": false,
+    "required_skills": [
+      "intent_router",
+      "permission_check",
+      "memory_recall",
+      "rulebook_lookup",
+      "formula_compute",
+      "lifecycle_stage",
+      "analysis",
+      "summary",
+      "operation_plan",
+      "approval_gate"
+    ],
+    "required_actions": [
+      "read_report"
+    ]
+  },
+  "intents": [
+    {
+      "intent": "create_ad",
+      "aliases": [
+        "建个",
+        "创建",
+        "新建",
+        "投放",
+        "创建广告",
+        "上线广告",
+        "开广告"
+      ],
+      "operation_mode": "create",
+      "platforms": [
+        "douyin",
+        "kuaishou",
+        "wechat_video"
+      ],
+      "need_sandbox": true,
+      "need_approval": true,
+      "can_execute": true,
+      "required_skills": [
+        "intent_router",
+        "campaign_parser",
+        "formula_compute",
+        "rulebook_lookup",
+        "lifecycle_stage",
+        "analysis",
+        "operation_plan",
+        "approval_gate"
+      ],
+      "required_actions": [
+        "create_ad"
+      ]
+    },
+    {
+      "intent": "query_ad",
+      "aliases": [
+        "查看",
+        "查询",
+        "看看",
+        "报表",
+        "数据",
+        "分析"
+      ],
+      "operation_mode": "query",
+      "platforms": [
+        "douyin",
+        "kuaishou",
+        "wechat_video"
+      ],
+      "need_sandbox": true,
+      "need_approval": false,
+      "can_execute": false,
+      "required_skills": [
+        "intent_router",
+        "memory_recall",
+        "rulebook_lookup",
+        "formula_compute",
+        "analysis",
+        "summary"
+      ],
+      "required_actions": [
+        "read_report"
+      ]
+    },
+    {
+      "intent": "update_ad",
+      "aliases": [
+        "修改",
+        "调整",
+        "优化",
+        "改成",
+        "变更"
+      ],
+      "operation_mode": "update",
+      "platforms": [
+        "douyin",
+        "kuaishou",
+        "wechat_video"
+      ],
+      "need_sandbox": true,
+      "need_approval": true,
+      "can_execute": true,
+      "required_skills": [
+        "intent_router",
+        "rulebook_lookup",
+        "formula_compute",
+        "analysis",
+        "operation_plan",
+        "approval_gate"
+      ],
+      "required_actions": [
+        "update_ad"
+      ]
+    },
+    {
+      "intent": "adjust_budget",
+      "aliases": [
+        "预算",
+        "调价",
+        "降本",
+        "控费",
+        "放量",
+        "提价",
+        "降价"
+      ],
+      "operation_mode": "adjust_budget",
+      "platforms": [
+        "douyin",
+        "kuaishou",
+        "wechat_video"
+      ],
+      "need_sandbox": true,
+      "need_approval": true,
+      "can_execute": true,
+      "required_skills": [
+        "intent_router",
+        "formula_compute",
+        "rulebook_lookup",
+        "analysis",
+        "operation_plan",
+        "approval_gate"
+      ],
+      "required_actions": [
+        "adjust_budget"
+      ]
+    },
+    {
+      "intent": "pause_ad",
+      "aliases": [
+        "暂停",
+        "停掉",
+        "下线",
+        "关闭"
+      ],
+      "operation_mode": "pause",
+      "platforms": [
+        "douyin",
+        "kuaishou",
+        "wechat_video"
+      ],
+      "need_sandbox": true,
+      "need_approval": true,
+      "can_execute": true,
+      "required_skills": [
+        "intent_router",
+        "rulebook_lookup",
+        "analysis",
+        "operation_plan",
+        "approval_gate"
+      ],
+      "required_actions": [
+        "pause_ad"
+      ]
+    },
+    {
+      "intent": "resume_ad",
+      "aliases": [
+        "恢复",
+        "重启",
+        "启用",
+        "重新开启"
+      ],
+      "operation_mode": "resume",
+      "platforms": [
+        "douyin",
+        "kuaishou",
+        "wechat_video"
+      ],
+      "need_sandbox": true,
+      "need_approval": true,
+      "can_execute": true,
+      "required_skills": [
+        "intent_router",
+        "rulebook_lookup",
+        "analysis",
+        "operation_plan",
+        "approval_gate"
+      ],
+      "required_actions": [
+        "resume_ad"
+      ]
+    }
+  ],
+  "skills": {
+    "intent_router": {
+      "description": "统一理解用户意图并输出结构化路由"
+    },
+    "permission_check": {
+      "description": "读取用户平台和动作权限"
+    },
+    "memory_recall": {
+      "description": "召回最近历史、摘要和相关片段"
+    },
+    "rulebook_lookup": {
+      "description": "读取平台单维和交叉规则"
+    },
+    "formula_compute": {
+      "description": "计算 CTR/CPC/CVR/CPA/ROI 等公式"
+    },
+    "lifecycle_stage": {
+      "description": "判断广告生命周期阶段"
+    },
+    "analysis": {
+      "description": "维度分析 skill"
+    },
+    "summary": {
+      "description": "汇总 skill"
+    },
+    "operation_plan": {
+      "description": "动作规划 skill"
+    },
+    "approval_gate": {
+      "description": "审批门禁 skill"
+    },
+    "campaign_parser": {
+      "description": "解析预算、城市、时间窗等投放参数"
+    }
+  }
+}

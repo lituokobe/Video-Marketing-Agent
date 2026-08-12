@@ -1,0 +1,50 @@
+{
+  "platform": "wechat_video",
+  "scope": "platform",
+  "kind": "cross",
+  "thresholds": {},
+  "rules": [
+    {
+      "rule_id": "wechat_video.cross.content_to_conversion_gap",
+      "priority": 1,
+      "description": "视频号内容点击可以，但转化差，优先优化承接和私域路径",
+      "summary_template": "视频号内容能带来点击，但转化承接偏弱，优先修复私域链路和落地页。",
+      "actions": [
+        {
+          "action_type": "improve_conversion",
+          "title": "视频号优先修复承接链路",
+          "payload": {
+            "focus": [
+              "landing_page",
+              "lead_path",
+              "private_domain"
+            ]
+          },
+          "risk": "medium",
+          "why": "视频号转化链路往往更依赖承接和私域路径。"
+        }
+      ],
+      "matcher": {
+        "all": [
+          {
+            "field": "ctr",
+            "op": "gte",
+            "value_ref": "target_ctr"
+          },
+          {
+            "field": "conversion_rate",
+            "op": "lt",
+            "value_ref": "target_conversion_rate"
+          }
+        ]
+      },
+      "priority_dimensions": [
+        "conversion",
+        "audience"
+      ],
+      "action_priority_types": [
+        "improve_conversion"
+      ]
+    }
+  ]
+}

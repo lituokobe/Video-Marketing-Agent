@@ -1,0 +1,33 @@
+{
+  "jobs": [
+    {
+      "name": "daily_aggregation",
+      "schedule_at": "01:00",
+      "input": ["clickhouse.raw_events"],
+      "output": ["clickhouse.daily_rollup"],
+      "description": "每日凌晨做 T+1 聚合，生成日结报表。"
+    },
+    {
+      "name": "midnight_learning",
+      "schedule_at": "00:10",
+      "input": ["clickhouse.daily_rollup", "clickhouse.rollup_snapshots"],
+      "output": ["clickhouse.learning_digest"],
+      "description": "零点自我进化摘要，融合 15 分钟自检和历史数据。"
+    },
+    {
+      "name": "historical_recompute",
+      "schedule_at": "02:00",
+      "input": ["clickhouse.raw_events"],
+      "output": ["clickhouse.recomputed_rollup"],
+      "description": "历史重算和策略回放，用于修正规则和汇总。"
+    },
+    {
+      "name": "event_rollup_summary",
+      "schedule_at": "03:00",
+      "input": ["clickhouse.campaign_rollup_snapshots"],
+      "output": ["clickhouse.event_summary"],
+      "description": "按展会/城市/平台生成跨层汇总结果。"
+    }
+  ]
+}
+

@@ -1,0 +1,65 @@
+{
+  "default_self_check_interval_minutes": 15,
+  "midnight_learning_at": "00:10",
+  "midnight_learning_window": "00:00-00:20",
+  "lifecycle_checkpoints": {
+    "default": [15, 60, 180, 360],
+    "prelaunch": [15, 30, 60, 180],
+    "warmup": [15, 30, 60, 180],
+    "growth": [15, 60, 180, 360, 720],
+    "mature": [15, 60, 360, 720, 1440],
+    "decay": [15, 30, 60, 180, 360],
+    "closing": [15, 30, 60, 180]
+  },
+  "rollup_layers": [
+    {
+      "scope": "ad",
+      "summary_target": "ad",
+      "group_by": ["ad_id"],
+      "reason": "单条广告的单维和交叉分析",
+      "priority": 10
+    },
+    {
+      "scope": "platform_city",
+      "summary_target": "platform_city",
+      "group_by": ["platform", "city"],
+      "reason": "同平台同城市广告汇总，优先看渠道内协同和重复投放",
+      "priority": 20
+    },
+    {
+      "scope": "event_city",
+      "summary_target": "event_city",
+      "group_by": ["event_id", "city"],
+      "reason": "同展会同城市广告汇总，优先看事件级转化和成本",
+      "priority": 30
+    },
+    {
+      "scope": "event_platform",
+      "summary_target": "event_platform",
+      "group_by": ["event_id", "platform"],
+      "reason": "同展会同平台广告汇总，优先看平台效果差异",
+      "priority": 40
+    },
+    {
+      "scope": "event_all_platforms",
+      "summary_target": "event_all_platforms",
+      "group_by": ["event_id"],
+      "reason": "同展会全平台汇总，优先看展会级总成本和总转化",
+      "priority": 50
+    },
+    {
+      "scope": "city_all_platforms",
+      "summary_target": "city_all_platforms",
+      "group_by": ["city"],
+      "reason": "同城市全平台汇总，优先看城市级预算分配和结构协同",
+      "priority": 60
+    },
+    {
+      "scope": "platform_all_cities",
+      "summary_target": "platform_all_cities",
+      "group_by": ["platform"],
+      "reason": "同平台跨城市汇总，优先看平台整体策略和渠道差异",
+      "priority": 70
+    }
+  ]
+}

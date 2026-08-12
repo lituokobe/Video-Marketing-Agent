@@ -1,0 +1,41 @@
+{
+  "global_chief_lobster": "global_chief_lobster",
+  "channels": {
+    "douyin": {
+      "chief": "douyin_chief_lobster",
+      "operator": "douyin_operator_lobster",
+      "analysts": [
+        "douyin_impression_analyst_lobster",
+        "douyin_click_analyst_lobster",
+        "douyin_conversion_analyst_lobster",
+        "douyin_budget_analyst_lobster",
+        "douyin_creative_analyst_lobster",
+        "douyin_audience_analyst_lobster",
+        "douyin_schedule_analyst_lobster",
+        "douyin_structure_analyst_lobster",
+        "douyin_anomaly_analyst_lobster"
+      ],
+      "summary": "douyin_summary_lobster"
+    },
+    "kuaishou": {
+      "chief": "kuaishou_chief_lobster",
+      "operator": "kuaishou_operator_lobster",
+      "analysts": [
+        "kuaishou_budget_analyst_lobster",
+        "kuaishou_creative_analyst_lobster",
+        "kuaishou_audience_analyst_lobster"
+      ],
+      "summary": "kuaishou_summary_lobster"
+    },
+    "wechat_video": {
+      "chief": "wechat_video_chief_lobster",
+      "operator": "wechat_video_operator_lobster",
+      "analysts": [
+        "wechat_video_budget_analyst_lobster",
+        "wechat_video_content_analyst_lobster",
+        "wechat_video_audience_analyst_lobster"
+      ],
+      "summary": "wechat_video_summary_lobster"
+    }
+  }
+}

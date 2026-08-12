@@ -1,0 +1,400 @@
+{
+  "platform": "wechat_video",
+  "scope": "common",
+  "kind": "single",
+  "thresholds": {
+    "target_impressions": 500000,
+    "target_roi": 1.6,
+    "target_cpc": 3.4,
+    "target_ctr": 0.022,
+    "target_cpa": 130,
+    "target_conversion_rate": 0.035,
+    "target_frequency": 3.5,
+    "target_offhour_spend_ratio": 0.18,
+    "target_overlap_rate": 0.2,
+    "target_spend_drop_rate": 0.15
+  },
+  "rules": [
+    {
+      "rule_id": "common.impression.low_impressions",
+      "dimension": "impression",
+      "priority": 10,
+      "description": "展现量低于目标时先扩流量覆盖",
+      "summary_template": "展现量 {impressions} 低于目标 {target_impressions}，需要提升拿量能力",
+      "action": {
+        "action_type": "expand_delivery",
+        "title": "扩展可投放版位和库存池",
+        "payload": {
+          "expand_inventory": true,
+          "goal": "more_impressions"
+        },
+        "risk": "low",
+        "why": "展现量不足，先扩流量覆盖。"
+      },
+      "matcher": {
+        "field": "impressions",
+        "op": "lt",
+        "value_ref": "target_impressions"
+      },
+      "priority_dimensions": [
+        "impression"
+      ],
+      "action_priority_types": [
+        "expand_delivery"
+      ]
+    },
+    {
+      "rule_id": "common.impression.high_frequency",
+      "dimension": "impression",
+      "priority": 20,
+      "description": "频次过高时先控频再扩新流量池",
+      "summary_template": "频次 {frequency} 高于目标 {target_frequency}，同一批用户看到太多次",
+      "action": {
+        "action_type": "control_frequency",
+        "title": "降低频次并扩展新流量池",
+        "payload": {
+          "reduce_frequency_to": "{target_frequency}"
+        },
+        "risk": "low",
+        "why": "频次过高会造成疲劳和浪费。"
+      },
+      "matcher": {
+        "field": "frequency",
+        "op": "gt",
+        "value_ref": "target_frequency"
+      },
+      "priority_dimensions": [
+        "impression"
+      ],
+      "action_priority_types": [
+        "control_frequency"
+      ]
+    },
+    {
+      "rule_id": "common.click.low_ctr",
+      "dimension": "click",
+      "priority": 10,
+      "description": "CTR 低时优先优化标题、封面和前三秒",
+      "summary_template": "CTR {ctr} 低于目标 {target_ctr}，点击吸引力不足",
+      "action": {
+        "action_type": "optimize_clickthrough",
+        "title": "优化标题封面与前三秒钩子",
+        "payload": {
+          "focus": [
+            "title",
+            "cover",
+            "hook_3s"
+          ]
+        },
+        "risk": "low",
+        "why": "点击率偏低，优先改素材吸引力。"
+      },
+      "matcher": {
+        "field": "ctr",
+        "op": "lt",
+        "value_ref": "target_ctr"
+      },
+      "priority_dimensions": [
+        "click"
+      ],
+      "action_priority_types": [
+        "optimize_clickthrough"
+      ]
+    },
+    {
+      "rule_id": "common.click.high_cpc",
+      "dimension": "click",
+      "priority": 20,
+      "description": "CPC 偏高时压点击成本并处理高成本素材",
+      "summary_template": "CPC {cpc} 高于目标 {target_cpc}，点击成本偏高",
+      "action": {
+        "action_type": "lower_cpc",
+        "title": "调整点击出价并暂停高 CPC 素材",
+        "payload": {
+          "pause_high_cpc_creatives": true
+        },
+        "risk": "medium",
+        "why": "点击成本偏高，需同步处理出价和素材。"
+      },
+      "matcher": {
+        "field": "cpc",
+        "op": "gt",
+        "value_ref": "target_cpc"
+      },
+      "priority_dimensions": [
+        "click"
+      ],
+      "action_priority_types": [
+        "lower_cpc"
+      ]
+    },
+    {
+      "rule_id": "common.conversion.low_cvr",
+      "dimension": "conversion",
+      "priority": 10,
+      "description": "转化率低时优先修复落地页和表单链路",
+      "summary_template": "CVR {conversion_rate} 低于目标 {target_conversion_rate}，点击后转化链路偏弱",
+      "action": {
+        "action_type": "improve_conversion",
+        "title": "优化落地页和转化表单路径",
+        "payload": {
+          "focus": [
+            "landing_page",
+            "form_path"
+          ]
+        },
+        "risk": "medium",
+        "why": "转化率偏低，需要修复点击后的链路。"
+      },
+      "matcher": {
+        "field": "conversion_rate",
+        "op": "lt",
+        "value_ref": "target_conversion_rate"
+      },
+      "priority_dimensions": [
+        "conversion"
+      ],
+      "action_priority_types": [
+        "improve_conversion"
+      ]
+    },
+    {
+      "rule_id": "common.conversion.high_cpa",
+      "dimension": "conversion",
+      "priority": 20,
+      "description": "CPA 偏高时压缩高成本转化单元",
+      "summary_template": "CPA {cpa} 高于目标 {target_cpa}，转化成本偏高",
+      "action": {
+        "action_type": "reduce_cpa",
+        "title": "压缩高成本转化单元并保留高质量计划",
+        "payload": {
+          "cut_low_quality_units": true
+        },
+        "risk": "medium",
+        "why": "转化成本高，需要做计划级收缩。"
+      },
+      "matcher": {
+        "field": "cpa",
+        "op": "gt",
+        "value_ref": "target_cpa"
+      },
+      "priority_dimensions": [
+        "conversion"
+      ],
+      "action_priority_types": [
+        "reduce_cpa"
+      ]
+    },
+    {
+      "rule_id": "common.budget.low_roi",
+      "dimension": "budget",
+      "priority": 10,
+      "description": "ROI 不达标时优先收紧预算",
+      "summary_template": "ROI {roi} 低于目标 {target_roi}，建议先收紧预算",
+      "action": {
+        "action_type": "reduce_budget",
+        "title": "降低低效计划预算 15%",
+        "payload": {
+          "ratio": 0.15,
+          "reason": "roi_below_target"
+        },
+        "risk": "medium",
+        "why": "ROI 不达标，先控损。"
+      },
+      "matcher": {
+        "field": "roi",
+        "op": "lt",
+        "value_ref": "target_roi"
+      },
+      "priority_dimensions": [
+        "budget"
+      ],
+      "action_priority_types": [
+        "reduce_budget"
+      ]
+    },
+    {
+      "rule_id": "common.budget.high_util_good_conversion",
+      "dimension": "budget",
+      "priority": 20,
+      "description": "预算吃满且转化达标时可以温和放量",
+      "summary_template": "预算消耗充分且转化达标，可以温和放量",
+      "action": {
+        "action_type": "increase_budget",
+        "title": "提高优质计划预算 10%",
+        "payload": {
+          "ratio": 0.1,
+          "reason": "qualified_scale_up"
+        },
+        "risk": "medium",
+        "why": "预算吃满且转化达标，可测试放量。"
+      },
+      "matcher": {
+        "all": [
+          {
+            "field": "budget_utilization",
+            "op": "gt",
+            "value": 0.85
+          },
+          {
+            "field": "conversion_rate",
+            "op": "gte",
+            "value_ref": "target_conversion_rate"
+          }
+        ]
+      },
+      "priority_dimensions": [
+        "budget"
+      ],
+      "action_priority_types": [
+        "increase_budget"
+      ]
+    },
+    {
+      "rule_id": "common.creative.low_ctr",
+      "dimension": "creative",
+      "priority": 10,
+      "description": "素材 CTR 低时刷新创意",
+      "summary_template": "CTR {ctr} 低于目标 {target_ctr}，素材吸引力不足",
+      "action": {
+        "action_type": "refresh_creative",
+        "title": "替换前 3 秒钩子和主图素材",
+        "payload": {
+          "creative_batch": "hook_refresh_v1"
+        },
+        "risk": "low",
+        "why": "素材点击吸引力不足，需要刷新创意。"
+      },
+      "matcher": {
+        "field": "ctr",
+        "op": "lt",
+        "value_ref": "target_ctr"
+      },
+      "priority_dimensions": [
+        "creative"
+      ],
+      "action_priority_types": [
+        "refresh_creative"
+      ]
+    },
+    {
+      "rule_id": "common.audience.high_cpa",
+      "dimension": "audience",
+      "priority": 10,
+      "description": "人群 CPA 偏高时收窄定向",
+      "summary_template": "CPA {cpa} 高于目标 {target_cpa}，建议收窄定向",
+      "action": {
+        "action_type": "narrow_audience",
+        "title": "排除低质量人群并收窄包体",
+        "payload": {
+          "exclude_segment": "low_intent",
+          "tighten_ratio": 0.2
+        },
+        "risk": "medium",
+        "why": "人群质量偏低，需要减少低意向流量。"
+      },
+      "matcher": {
+        "field": "cpa",
+        "op": "gt",
+        "value_ref": "target_cpa"
+      },
+      "priority_dimensions": [
+        "audience"
+      ],
+      "action_priority_types": [
+        "narrow_audience"
+      ]
+    },
+    {
+      "rule_id": "common.schedule.high_offhour_spend",
+      "dimension": "schedule",
+      "priority": 10,
+      "description": "低效时段消耗占比高时优化投放时段",
+      "summary_template": "低效时段消耗占比 {offhour_spend_ratio} 高于目标 {target_offhour_spend_ratio}，时段分配不合理",
+      "action": {
+        "action_type": "optimize_schedule",
+        "title": "缩减低效时段预算并集中高转化时段",
+        "payload": {
+          "trim_offhours": true
+        },
+        "risk": "low",
+        "why": "时段分配浪费预算。"
+      },
+      "matcher": {
+        "field": "offhour_spend_ratio",
+        "op": "gt",
+        "value_ref": "target_offhour_spend_ratio"
+      },
+      "priority_dimensions": [
+        "schedule"
+      ],
+      "action_priority_types": [
+        "optimize_schedule"
+      ]
+    },
+    {
+      "rule_id": "common.structure.high_overlap",
+      "dimension": "structure",
+      "priority": 10,
+      "description": "计划重叠率高时重构广告结构",
+      "summary_template": "计划重叠率 {overlap_rate} 高于目标 {target_overlap_rate}，存在内部竞争",
+      "action": {
+        "action_type": "rebuild_structure",
+        "title": "合并重复计划并重组广告组结构",
+        "payload": {
+          "deduplicate_adgroups": true
+        },
+        "risk": "medium",
+        "why": "广告组内耗明显，需要重构结构。"
+      },
+      "matcher": {
+        "field": "overlap_rate",
+        "op": "gt",
+        "value_ref": "target_overlap_rate"
+      },
+      "priority_dimensions": [
+        "structure"
+      ],
+      "action_priority_types": [
+        "rebuild_structure"
+      ]
+    },
+    {
+      "rule_id": "common.anomaly.critical",
+      "dimension": "anomaly",
+      "priority": 0,
+      "description": "异常信号优先排障",
+      "summary_template": "学习状态 {learning_status} 或消耗跌幅 {spend_drop_rate} 异常，需要优先排查",
+      "action": {
+        "action_type": "inspect_anomaly",
+        "title": "排查学习受限、审核和投放异常",
+        "payload": {
+          "inspect_learning": true,
+          "inspect_review": true
+        },
+        "risk": "high",
+        "why": "异常会直接阻断投放，需要先排障。"
+      },
+      "matcher": {
+        "any": [
+          {
+            "field": "learning_status",
+            "op": "ne",
+            "value": "healthy"
+          },
+          {
+            "field": "spend_drop_rate",
+            "op": "gt",
+            "value_ref": "target_spend_drop_rate"
+          }
+        ]
+      },
+      "priority_dimensions": [
+        "anomaly"
+      ],
+      "action_priority_types": [
+        "inspect_anomaly"
+      ]
+    }
+  ]
+}

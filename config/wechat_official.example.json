@@ -1,0 +1,16 @@
+{
+  "wechat_official": {
+    "enabled": true,
+    "callback_path": "/webhooks/wechat/official",
+    "public_base_url": "https://your-frp-domain.example.com",
+    "token": "change-me",
+    "app_id": "wx1234567890abcdef",
+    "wechat_id": "gh_xxxxxxxxxxxx",
+    "original_id": "gh_xxxxxxxxxxxx",
+    "encoding_aes_key": "",
+    "message_mode": "plain",
+    "default_requested_by": "wechat_user",
+    "default_channels": ["douyin"],
+    "require_approval": true
+  }
+}

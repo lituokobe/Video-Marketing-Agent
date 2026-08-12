@@ -1,0 +1,2 @@
+[console_scripts]
+lobster-cli = lobster_orchestrator.cli:main

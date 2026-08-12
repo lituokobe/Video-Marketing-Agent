@@ -1,0 +1,81 @@
+{
+  "platform": "douyin",
+  "scope": "platform",
+  "kind": "single",
+  "thresholds": {
+    "target_impressions": 650000,
+    "target_roi": 1.8,
+    "target_cpc": 3.2,
+    "target_ctr": 0.025,
+    "target_cpa": 120,
+    "target_conversion_rate": 0.04,
+    "target_frequency": 3.5,
+    "target_offhour_spend_ratio": 0.18,
+    "target_overlap_rate": 0.2,
+    "target_spend_drop_rate": 0.15
+  },
+  "rules": [
+    {
+      "rule_id": "douyin.click.3s_hook_low_ctr",
+      "dimension": "click",
+      "priority": 1,
+      "description": "抖音点击低时优先看前三秒钩子和封面",
+      "summary_template": "抖音点击率偏低，优先检查前三秒钩子、封面和标题是否足够强。",
+      "action": {
+        "action_type": "refresh_creative",
+        "title": "优先刷新抖音前三秒钩子",
+        "payload": {
+          "focus": [
+            "hook_3s",
+            "cover",
+            "title"
+          ]
+        },
+        "risk": "low",
+        "why": "抖音流量里前三秒和封面影响点击最明显。"
+      },
+      "matcher": {
+        "field": "ctr",
+        "op": "lt",
+        "value_ref": "target_ctr"
+      },
+      "priority_dimensions": [
+        "click"
+      ],
+      "action_priority_types": [
+        "refresh_creative"
+      ]
+    },
+    {
+      "rule_id": "douyin.conversion.landing_page_gap",
+      "dimension": "conversion",
+      "priority": 1,
+      "description": "抖音转化差时优先修落地页和表单",
+      "summary_template": "抖音点击后转化偏弱，先修落地页、表单路径和留资链路。",
+      "action": {
+        "action_type": "improve_conversion",
+        "title": "优先修复抖音落地页承接",
+        "payload": {
+          "focus": [
+            "landing_page",
+            "form_path",
+            "lead_path"
+          ]
+        },
+        "risk": "medium",
+        "why": "抖音链路里点击后承接断点最常见。"
+      },
+      "matcher": {
+        "field": "conversion_rate",
+        "op": "lt",
+        "value_ref": "target_conversion_rate"
+      },
+      "priority_dimensions": [
+        "conversion"
+      ],
+      "action_priority_types": [
+        "improve_conversion"
+      ]
+    }
+  ]
+}

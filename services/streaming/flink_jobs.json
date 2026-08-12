@@ -1,0 +1,29 @@
+{
+  "jobs": [
+    {
+      "name": "data_cleanse",
+      "input": ["platform.callback", "cdc.events"],
+      "output": ["ad.impressions", "ad.clicks", "ad.conversions"],
+      "description": "统一清洗各平台实时事件，映射成标准广告事件。"
+    },
+    {
+      "name": "realtime_aggregation",
+      "input": ["ad.impressions", "ad.clicks", "ad.conversions"],
+      "output": ["analytics.realtime_rollup"],
+      "description": "1 分钟窗口聚合，支撑实时看板和 15 分钟自检。"
+    },
+    {
+      "name": "anomaly_detector",
+      "input": ["analytics.realtime_rollup"],
+      "output": ["alerts.realtime"],
+      "description": "实时异常检测，发现 CPA 飙升、CTR 暴跌、消耗异常等问题。"
+    },
+    {
+      "name": "feature_compute",
+      "input": ["analytics.realtime_rollup"],
+      "output": ["features.online"],
+      "description": "计算实时特征，给策略和规则引擎使用。"
+    }
+  ]
+}
+
